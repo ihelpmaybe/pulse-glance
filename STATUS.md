@@ -1,19 +1,20 @@
-# Status — Pulse Glance (`pulse-hex-smartwatch`)
+# Status — Pulse Glance
 
 ## Mode
 
-`face` — DexScreener watchlist glances (any coin) + PulseChain heartbeat.
+`maintain` — DexScreener watchlist glances (any coin) + PulseChain heartbeat.
 
-## Recent
+## Contract
 
-- 2026-12-10 — Apple Watch source: Wear-parity SwiftUI, premiers, WatchConnectivity sync, complications, XcodeGen watchOS targets under `apple/` (no Mac binary yet).
-- 2026-12-10 — Phone widget shows up to five watchlist coins + Pulse status.
-- 2026-12-10 — Phone owns watchlist (premiers default; any Dex coin). Pushes to paired Wear via MessageClient; watch requests on open. Sync button on phone.
-- 2026-12-10 — Wear OS APK wired into Gradle; logos + full-face splash; shared `WatchlistStore` in `:core`.
-- 2026-12-10 — Phone paste DexScreener link / contract / ticker → watchlist. Schema `strips[]` + `shared/watchlist.json`.
-- 2026-12-07 — Schema v0.3: `source`, `change24h`, `pairUrl`. DexScreener batch quotes. Phone WorkManager 30m. Desktop cards link to pairs.
+- Android phone app + home-screen widget (up to five coins + Pulse)
+- Wear OS app; phone owns watchlist and can sync
+- Premiers: HEX, PLS, PLSX, INC, PRVX; add any DexScreener coin
+- No seed phrases. No signing.
+
+## Verified
+
+- 2026-12-10 — Phone widget five coins; Wear sync; public repo + release APKs
 
 ## Next
 
-1. Apple Watch **source** is ready under `apple/PulseGlanceWatch/` — still needs a Mac/Xcode pass to compile, sign, and prove on hardware.
-2. Optional Play / GitHub Release packaging for the Wear APK beside the phone APK.
+maintain
