@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse Glance</title>
+  <style>
+    html, body { background: #000; color: #fff; margin: 0; }
+    body { font: 16px/1.35 "Segoe UI", sans-serif; min-height: 100vh; }
+    main { padding: 24px 28px 32px; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 22px; font-weight: 600; color: #ff3d00; }
+    button { background: #ff3d00; color: #000; border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; font-weight: 650; }
+    button:disabled { opacity: 0.6; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card { background: #0c0c0c; border: 1px solid #222; border-radius: 12px; padding: 16px 18px; color: inherit; text-decoration: none; display: block; }
+    a.card:hover { border-color: #444; }
+    .k { margin: 0; color: #9e9e9e; font-size: 13px; }
+    .v { margin: 8px 0 0; font-size: 28px; }
+    .s { margin: 6px 0 0; color: #9e9e9e; font-size: 13px; }
+    .s.pos { color: #7dffb3; }
+    .s.neg { color: #ff8a80; }
+    .fine { color: #777; font-size: 12px; }
+    .up { color: #7dffb3; }
+    .degraded { color: #ffcc66; }
+    .down { color: #ff8a80; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="bar">
+      <h1>Pulse Glance</h1>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+    <div class="grid" aria-live="polite">
+      <a class="card" id="hex-card" href="#" target="_blank" rel="noopener">
+        <p class="k" id="hex-label">HEX</p>
+        <p class="v" id="hex-primary">…</p>
+        <p class="s" id="hex-secondary">Checking</p>
+      </a>
+      <a class="card" id="pls-card" href="#" target="_blank" rel="noopener">
+        <p class="k" id="pls-label">PLS</p>
+        <p class="v" id="pls-primary">…</p>
+        <p class="s" id="pls-secondary">Checking</p>
+      </a>
+      <section class="card">
+        <p class="k" id="chain-label">PulseChain</p>
+        <p class="v" id="chain-primary">Unknown</p>
+        <p class="s" id="chain-secondary">Checking</p>
+      </section>
+    </div>
+    <p class="fine" id="updated">Checking PulseChain</p>
+    <p class="fine" id="source">Source · DexScreener</p>
+    <p class="fine">Unofficial. Not financial advice.</p>
+  </main>
+  <script>
+    function chainWord(status) {
+      if (status === "up") return "Up";
+      if (status === "degraded") return "Slow";
+      if (status === "down") return "Down";
+      return "Unknown";
+    }
+
+    function paintChange(el, change) {
+      el.classList.remove("pos", "neg");
+      if (typeof change === "number") {
+        if (change > 0) el.classList.add("pos");
+        if (change < 0) el.classList.add("neg");
+      }
+    }
+
+    function paintStrip(cardId, labelId, primaryId, secondaryId, strip) {
+      document.getElementById(labelId).textContent = strip.label;
+      document.getElementById(primaryId).textContent = strip.primary;
+      var secondary = document.getElementById(secondaryId);
+      secondary.textContent = strip.secondary || "";
+      paintChange(secondary, strip.change24h);
+      var card = document.getElementById(cardId);
+      if (strip.pairUrl) {
+        card.href = strip.pairUrl;
+        card.removeAttribute("aria-disabled");
+      } else {
+        card.href = "#";
+        card.setAttribute("aria-disabled", "true");
+      }
+    }
+
+    function paint(g) {
+      paintStrip("hex-card", "hex-label", "hex-primary", "hex-secondary", g.hex);
+      paintStrip("pls-card", "pls-label", "pls-primary", "pls-secondary", g.pls);
+      document.getElementById("chain-label").textContent = g.chain.name;
+      var word = document.getElementById("chain-primary");
+      word.textContent = chainWord(g.chain.status);
+      word.className = "v " + (g.chain.status || "unknown");
+      var age = g.chain.blockAgeSec;
+      document.getElementById("chain-secondary").textContent =
+        age == null ? "No recent block" : "Block " + age + "s ago";
+      document.getElementById("updated").textContent = "Updated " + g.updatedAt;
+      document.getElementById("source").textContent = "Source · " + (g.source || "DexScreener");
+    }
+
+    async function load() {
+      var btn = document.getElementById("refresh");
+      btn.disabled = true;
+      btn.textContent = "Checking";
+      try {
+        var res = await fetch("/api/glance", { cache: "no-store" });
+        if (!res.ok) throw new Error("bad status");
+        paint(await res.json());
+      } catch (err) {
+        document.getElementById("updated").textContent =
+          "Could not refresh. Keep start-glance.ps1 running, then use Refresh.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Refresh";
+      }
+    }
+
+    document.getElementById("refresh").addEventListener("click", load);
+    document.getElementById("hex-card").addEventListener("click", function (e) {
+      if (this.getAttribute("href") === "#") e.preventDefault();
+    });
+    document.getElementById("pls-card").addEventListener("click", function (e) {
+      if (this.getAttribute("href") === "#") e.preventDefault();
+    });
+    load();
+  </script>
+</body>
+</html>

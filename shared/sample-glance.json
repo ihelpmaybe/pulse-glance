@@ -1,0 +1,43 @@
+{
+  "updatedAt": "2026-12-08T05:00:00Z",
+  "source": "DexScreener",
+  "strips": [
+    {
+      "label": "HEX",
+      "primary": "$0.00084",
+      "secondary": "+1.2% · 24h",
+      "change24h": 1.2,
+      "pairUrl": "https://dexscreener.com/pulsechain/0x0000000000000000000000000000000000000000",
+      "chainId": "pulsechain",
+      "address": "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39"
+    },
+    {
+      "label": "PLS",
+      "primary": "$0.000004",
+      "secondary": "-0.5% · 24h",
+      "change24h": -0.5,
+      "pairUrl": "https://dexscreener.com/pulsechain/0x0000000000000000000000000000000000000000",
+      "chainId": "pulsechain",
+      "address": "0xA1077a294dDE1B09bB078844df40758a5D0f9a27"
+    }
+  ],
+  "hex": {
+    "label": "HEX",
+    "primary": "$0.00084",
+    "secondary": "+1.2% · 24h",
+    "change24h": 1.2,
+    "pairUrl": "https://dexscreener.com/pulsechain/0x0000000000000000000000000000000000000000"
+  },
+  "pls": {
+    "label": "PLS",
+    "primary": "$0.000004",
+    "secondary": "-0.5% · 24h",
+    "change24h": -0.5,
+    "pairUrl": "https://dexscreener.com/pulsechain/0x0000000000000000000000000000000000000000"
+  },
+  "chain": {
+    "name": "PulseChain",
+    "status": "up",
+    "blockAgeSec": 8
+  }
+}

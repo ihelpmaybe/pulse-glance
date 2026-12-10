@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pulse Glance</string>
+    <string name="widget_name">Pulse Glance</string>
+    <string name="tagline">Pick coins for your watch · home widget too</string>
+    <string name="widget_description">Up to five watchlist prices with PulseChain heartbeat. Tap to change coins.</string>
+    <string name="refresh">Refresh</string>
+    <string name="checking">Checking</string>
+    <string name="advice">Unofficial. Not financial advice. Prices from DexScreener.</string>
+    <string name="watchlist_title">Coins on your watch</string>
+    <string name="watchlist_hint">Premiers start selected (HEX, PLS, PLSX, INC, PRVX). Add any DexScreener coin — paste a link, contract, or ticker. Changes sync to a paired Pulse Glance watch.</string>
+    <string name="watchlist_placeholder">dexscreener.com/… or 0x… or PLSX</string>
+    <string name="watchlist_add">Add coin</string>
+    <string name="watchlist_reset">Reset premiers</string>
+    <string name="watchlist_remove">Remove</string>
+    <string name="watchlist_row">%1$d. %2$s · %3$s</string>
+    <string name="watchlist_widget_tip">Watch and home widget both use this list (widget shows up to five coins + Pulse status).</string>
+    <string name="watchlist_need_paste">Paste a link, contract, or ticker first.</string>
+    <string name="watchlist_resolving">Looking up on DexScreener…</string>
+    <string name="watchlist_added">Added %1$s (%2$s) · syncing to watch</string>
+    <string name="watchlist_removed">Removed %1$s · syncing to watch</string>
+    <string name="watchlist_reset_done">Reset to premier coins · syncing to watch</string>
+    <string name="watchlist_resolve_fail">Could not resolve that coin</string>
+    <string name="watchlist_sync">Sync to watch</string>
+</resources>

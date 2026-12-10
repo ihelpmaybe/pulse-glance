@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF050308</color>
+    <color name="ink">#FFFFFFFF</color>
+    <color name="muted">#FFA898B0</color>
+    <color name="hex_orange">#FFFF851F</color>
+    <color name="hex_hot">#FFFF0F6F</color>
+    <color name="pulse_pink">#FFFE01FA</color>
+    <color name="pulse_cyan">#FF9AE6FF</color>
+    <color name="accent">#FFFF851F</color>
+    <color name="card">#FF140E18</color>
+    <color name="pos">#FF7DFFB3</color>
+    <color name="neg">#FFFF8A80</color>
+</resources>

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ihelpmaybe.local/pulse-glance/glance.schema.json",
+  "title": "PulseGlance",
+  "type": "object",
+  "required": ["updatedAt", "source", "strips", "chain"],
+  "properties": {
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "description": "Primary quote source, e.g. DexScreener" },
+    "strips": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/strip" }
+    },
+    "hex": {
+      "description": "Legacy alias of strips[0] for older faces",
+      "$ref": "#/$defs/strip"
+    },
+    "pls": {
+      "description": "Legacy alias of strips[1] for older faces",
+      "$ref": "#/$defs/strip"
+    },
+    "chain": {
+      "type": "object",
+      "required": ["name", "status"],
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["up", "degraded", "down", "unknown"] },
+        "blockAgeSec": { "type": ["integer", "null"] }
+      }
+    }
+  },
+  "$defs": {
+    "strip": {
+      "type": "object",
+      "required": ["label", "primary"],
+      "properties": {
+        "label": { "type": "string" },
+        "primary": { "type": "string", "description": "Formatted USD price or em dash" },
+        "secondary": { "type": "string", "description": "Human 24h line or unavailable" },
+        "change24h": { "type": ["number", "null"], "description": "Percent change over 24h" },
+        "pairUrl": { "type": ["string", "null"], "format": "uri" },
+        "chainId": { "type": ["string", "null"] },
+        "address": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

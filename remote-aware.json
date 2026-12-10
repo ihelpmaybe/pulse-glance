@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "pulse-glance",
+  "name": "Pulse Glance",
+  "public": true,
+  "kind": "android-apk",
+  "repo": "https://github.com/ihelpmaybe/pulse-glance",
+  "paths": {
+    "product": "/"
+  },
+  "faces": [
+    {
+      "id": "github-readme",
+      "url": "https://github.com/ihelpmaybe/pulse-glance",
+      "role": "docs"
+    },
+    {
+      "id": "releases",
+      "url": "https://github.com/ihelpmaybe/pulse-glance/releases/latest",
+      "role": "downloads"
+    }
+  ],
+  "health_url": null,
+  "notes": "Sideloaded Android phone + Wear OS APKs; Apple sources under apple/. No always-on server."
+}
